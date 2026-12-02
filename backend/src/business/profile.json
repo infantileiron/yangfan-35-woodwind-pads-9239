@@ -1,0 +1,67 @@
+{
+  "title": "桐哨工坊·木管音孔皮垫漏气分因",
+  "subtitle": "根据气密、对径透光和音孔座平面差，把漏气记录分到不同维修检查工位。",
+  "team": "桐哨工坊木管返修组 · 6 人，负责木管乐器键座和皮垫返修",
+  "workflow": "气密员先测原压和复测流量，再加压记录残漏，比较四向透光与音孔座平面度。班长把验台单与历史拆检原因对照，决定先找皮垫座偏心、量音孔座平面，还是查皮垫回弹。",
+  "pain_points": [
+    "三类漏气故障的初测流量重叠，单独看流量无法决定返修工位。",
+    "同支乐器受装配公差影响，散开音孔做验证会夸大模型外推能力。",
+    "漏气复测失稳或概率与平面测项矛盾时需要人工复核，直接分派容易重复拆装。"
+  ],
+  "upstream": "输入按整支乐器分组的历史拆检记录和今日待分流音孔。每个待分流音孔都有双次泄漏、加载、四向透光、平面度和回弹证据。",
+  "downstream": "向分流员提供建议原因和物理证据，向六类检查工位交付已签发的音孔和工时。",
+  "labels":{"datasets":"木管台架测本","runs":"音孔漏气分流单","results":"音孔泄漏证据","handoff":"台站返修单","input":"音孔实测 CSV","action":"计算台架分流"},
+  "algorithm": "整支留出的 Ledoit–Wolf 收缩线性判别",
+  "method": "用平均泄漏、加载减漏量、对径透光差、平均透光、音孔座平面偏差和皮垫回弹构造六维特征。仅用训练乐器拟合标准化及 LSQR 收缩 LDA，训练期自动估计类内共同协方差的收缩强度。用独立整支留出的平衡准确率和各类召回率过门槛。待分流按后验最大类和第二类差值初判，随后核对重复性与物理测项。偏心要有对径差和加载减漏，平面问题要求实测平面差，材料失效要有回弹降低。",
+  "seed_name": "桐哨_木管音孔台架复核_2026-11-29.csv",
+  "scenario":[
+    "08:20 返修组导出桐哨_木管音孔台架复核_2026-11-29.csv，含 21 支历史乐器和今日两支。",
+    "08:32 分析员核对 60 个训练孔、24 个留出孔、7 个当班孔，提交最低后验 0.76。",
+    "08:45 核对 TS-P02 的四向透光差和加载减漏，拟派皮垫座校准台。",
+    "08:52 把 TS-P03 派给量测台查音孔座平面，TS-P05 先回气密台重做。",
+    "09:00 拆检经验表和台架不符的 TS-P06 进入双工序人工复核。",
+    "09:12 签发 TS-P02，皮垫座校准台收到 14 分钟任务。"
+  ],
+  "columns":[
+    {"key":"sample_id","label":"台架记录编号","type":"text"},
+    {"key":"instrument","label":"乐器编号","type":"text"},
+    {"key":"tone_hole","label":"音孔位号","type":"text"},
+    {"key":"split","label":"数据阶段","type":"text","choices":["拟合","留出","待分流"]},
+    {"key":"confirmed_cause","label":"拆检结果","type":"text","optional":true,"choices":["正常密封","皮垫座偏心","音孔座不平","皮垫材料失效"]},
+    {"key":"leak_idle_sccm","label":"原压泄漏（sccm）","type":"number","min":0,"max":200},
+    {"key":"leak_repeat_sccm","label":"原压复测泄漏（sccm）","type":"number","min":0,"max":200},
+    {"key":"leak_loaded_sccm","label":"加载泄漏（sccm）","type":"number","min":0,"max":200},
+    {"key":"gap_n_um","label":"北向透光（μm）","type":"number","min":0,"max":1000},
+    {"key":"gap_e_um","label":"东向透光（μm）","type":"number","min":0,"max":1000},
+    {"key":"gap_s_um","label":"南向透光（μm）","type":"number","min":0,"max":1000},
+    {"key":"gap_w_um","label":"西向透光（μm）","type":"number","min":0,"max":1000},
+    {"key":"rim_flatness_um","label":"音孔座平面偏差（μm）","type":"number","min":0,"max":1000},
+    {"key":"pad_rebound_pct","label":"皮垫回弹（%）","type":"number","min":0,"max":100}
+  ],
+  "parameter":{"key":"minimum_posterior","label":"工序分流最低后验","default":0.76,"min":0.50,"max":0.95,"step":0.01,"description":"置信度达到阈值并通过对径、平面度或回弹证据核对后才可分派。"},
+  "result_columns":[
+    {"key":"sample_id","label":"台架记录编号"},
+    {"key":"instrument","label":"乐器编号"},
+    {"key":"tone_hole","label":"音孔位号"},
+    {"key":"suggested_cause","label":"判别建议原因"},
+    {"key":"confidence","label":"模型最大后验"},
+    {"key":"cause_margin","label":"前两类后验差"},
+    {"key":"repeat_difference_sccm","label":"泄漏复测差（sccm）"},
+    {"key":"opposite_gap_um","label":"对径透光差（μm）"},
+    {"key":"rim_flatness_um","label":"孔座平面偏差（μm）"},
+    {"key":"decision","label":"维修检查"}
+  ],
+  "chart":{"key":"confidence","label":"模型最大后验"},
+  "verification":{
+    "path":"/api/domain/tone-hole-bench/{run_id}",
+    "assertions":[
+      {"sample_id":"TS-P02","key":"decision","value":"重做皮垫居中"},
+      {"sample_id":"TS-P02","key":"opposite_gap_um","min":30},
+      {"sample_id":"TS-P03","key":"decision","value":"复查音孔座平面"},
+      {"sample_id":"TS-P04","key":"decision","value":"检查皮垫回弹"},
+      {"sample_id":"TS-P05","key":"repeat_difference_sccm","min":8},
+      {"sample_id":"TS-P05","key":"decision","value":"重做气密台架"},
+      {"sample_id":"TS-P06","key":"decision","value":"双工序人工复核"}
+    ]
+  }
+}
