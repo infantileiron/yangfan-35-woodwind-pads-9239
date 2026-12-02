@@ -1,0 +1,8 @@
+﻿sample_id,instrument,signed_cause,scenario_true_cause,signing_error,basis
+TS-P01,TS-1129-A,正常密封,正常密封,false,"demo.py 中 P01 为 zip(HOLES, BENCH_STATES) 第1孔，取 BENCH_STATES[0]（对应 CAUSES[0] 正常密封）"
+TS-P02,TS-1129-A,皮垫座偏心,皮垫座偏心,false,P02 取 BENCH_STATES[1]（偏心状态均值），profile.json 断言 decision=重做皮垫居中、opposite_gap>=30
+TS-P03,TS-1129-A,音孔座不平,音孔座不平,false,P03 取 BENCH_STATES[2]（平面状态均值，rim=76），profile 断言复查音孔座平面
+TS-P04,TS-1129-A,皮垫材料失效,皮垫材料失效,false,P04 取 BENCH_STATES[3]（材料状态均值，rebound=43），profile 断言检查皮垫回弹
+TS-P05,TS-1129-B,皮垫座偏心,皮垫座偏心,false,demo.py 第51行 P05 显式使用 BENCH_STATES[1]，仅把 leak_repeat 覆盖为27（复测差9→重做气密台；分因仍为偏心）
+TS-P06,TS-1129-B,音孔座不平,皮垫座偏心,true,demo.py 第52行手工歧义孔（rebound=80）；同型留出孔 TS-H18-4/TS-H21-1 在 demo.py 第40-42行注释明确 teardown confirmed an off-centre seat while the rim was worn too，且 confirmed_cause=皮垫座偏心；README 第87行称 P06 拆检经验表与台架不符
+TS-P07,TS-1129-B,皮垫座偏心,皮垫座偏心,false,demo.py 第53行 P07 为手工强化偏心签名（对径差31.5、加载减漏14、rim=17、rebound=84）

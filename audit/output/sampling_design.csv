@@ -1,0 +1,8 @@
+﻿sample_id,instrument,station,signed_cause,decision,U,U_parts,weight,pi,pi_pct
+TS-P01,TS-1129-A,复测台,正常密封,例行气密复测,0.0,"{""review_route"": 0.0, ""repeat_instability"": 0.0, ""evidence_conflict"": 0.0, ""margin_softness"": 0.0}",1.0,0.25,25.00%
+TS-P02,TS-1129-A,皮垫座校准台,皮垫座偏心,重做皮垫居中,0.0,"{""review_route"": 0.0, ""repeat_instability"": 0.0, ""evidence_conflict"": 0.0, ""margin_softness"": 0.0}",1.0,0.25,25.00%
+TS-P03,TS-1129-A,音孔座量测台,音孔座不平,复查音孔座平面,0.0,"{""review_route"": 0.0, ""repeat_instability"": 0.0, ""evidence_conflict"": 0.0, ""margin_softness"": 0.0}",1.0,0.25,25.00%
+TS-P04,TS-1129-A,皮垫更换台,皮垫材料失效,检查皮垫回弹,0.0,"{""review_route"": 0.0, ""repeat_instability"": 0.0, ""evidence_conflict"": 0.0, ""margin_softness"": 0.0}",1.0,0.25,25.00%
+TS-P05,TS-1129-B,气密台,皮垫座偏心,重做气密台架,1.0,"{""review_route"": 1.0, ""repeat_instability"": 0.9, ""evidence_conflict"": 0.0, ""margin_softness"": 0.0}",4.0,0.444444,44.44%
+TS-P06,TS-1129-B,总检双工位,音孔座不平,双工序人工复核,1.0,"{""review_route"": 1.0, ""repeat_instability"": 0.0, ""evidence_conflict"": 0.2895, ""margin_softness"": 0.0001}",4.0,0.444444,44.44%
+TS-P07,TS-1129-B,皮垫座校准台,皮垫座偏心,重做皮垫居中,0.0,"{""review_route"": 0.0, ""repeat_instability"": 0.0, ""evidence_conflict"": 0.0, ""margin_softness"": 0.0}",1.0,0.111111,11.11%

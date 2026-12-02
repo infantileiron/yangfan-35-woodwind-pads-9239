@@ -1,0 +1,8 @@
+﻿sample_id,instrument,tone_hole,shift,signed_cause,confidence,cause_margin,repeat_diff,opposite_gap,rim,decision,station,station_minutes,leak_idle,leak_repeat,leak_loaded,pad_rebound,U,U_parts,recovery,weight,pi
+TS-P01,TS-1129-A,上节主孔,2026-11-29 早班（开单班）,正常密封,1.0,1.0,0.0,1.0,14,例行气密复测,复测台,3,2.5,2.5,1.1,86,0.0,"{'review_route': 0.0, 'repeat_instability': 0.0, 'evidence_conflict': 0.0, 'margin_softness': 0.0}",1.4,1.0,0.25
+TS-P02,TS-1129-A,下节主孔,2026-11-29 早班（开单班）,皮垫座偏心,1.0,1.0,0,33.0,18,重做皮垫居中,皮垫座校准台,14,18,18,7.5,83,0.0,"{'review_route': 0.0, 'repeat_instability': 0.0, 'evidence_conflict': 0.0, 'margin_softness': 0.0}",10.5,1.0,0.25
+TS-P03,TS-1129-A,旁键孔,2026-11-29 早班（开单班）,音孔座不平,1.0,1.0,0,4.0,76,复查音孔座平面,音孔座量测台,16,19,19,15,81,0.0,"{'review_route': 0.0, 'repeat_instability': 0.0, 'evidence_conflict': 0.0, 'margin_softness': 0.0}",4.0,1.0,0.25
+TS-P04,TS-1129-A,低音辅助孔,2026-11-29 早班（开单班）,皮垫材料失效,1.0,1.0,0,2.0,20,检查皮垫回弹,皮垫更换台,15,16,16,12,43,0.0,"{'review_route': 0.0, 'repeat_instability': 0.0, 'evidence_conflict': 0.0, 'margin_softness': 0.0}",4.0,1.0,0.25
+TS-P05,TS-1129-B,上节主孔,2026-11-29 早班（开单班）,皮垫座偏心,1.0,1.0,9.0,33.0,18,重做气密台架,气密台,5,18,27.0,7.5,83,1.0,"{'review_route': 1.0, 'repeat_instability': 0.9, 'evidence_conflict': 0.0, 'margin_softness': 0.0}",15.0,4.0,0.4444444444444444
+TS-P06,TS-1129-B,下节主孔,2026-11-29 早班（开单班）,音孔座不平,0.99997,0.99994,0,1.5,27,双工序人工复核,总检双工位,12,18,18,14,80,1.0,"{'review_route': 1.0, 'repeat_instability': 0.0, 'evidence_conflict': 0.2895, 'margin_softness': 0.0001}",4.0,4.0,0.4444444444444444
+TS-P07,TS-1129-B,旁键孔,2026-11-29 早班（开单班）,皮垫座偏心,1.0,1.0,0,31.5,17,重做皮垫居中,皮垫座校准台,14,20,20,6,84,0.0,"{'review_route': 0.0, 'repeat_instability': 0.0, 'evidence_conflict': 0.0, 'margin_softness': 0.0}",14.0,1.0,0.1111111111111111

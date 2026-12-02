@@ -1,0 +1,7 @@
+﻿station,frame_signed_holes,frame_sample_ids,listed_sample_ids,returned_ids,missing_return_ids,ipw_rate_point,ipw_rate_best,ipw_rate_worst,ht_error_count_best,ht_error_count_worst,census_truth_errors,census_truth_rate,audit_status,note
+气密台,1,TS-P05,,,,,,,,,0,0.00%,无样本,本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率
+总检双工位,1,TS-P06,TS-P06,,TS-P06,,0.00%,100.00%,0,2.25,1,100.00%,已抽中·回单缺失,抽中 TS-P06 但回单缺失；界 0%–100%
+复测台,1,TS-P01,TS-P01,TS-P01,,0.00%,0.00%,0.00%,0.0,0.0,0,0.00%,已核对,全部抽中孔回单齐备，IPW 加权误判率（权重 1/π）
+皮垫座校准台,2,TS-P02|TS-P07,,,,,,,,,0,0.00%,无样本,本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率
+音孔座量测台,1,TS-P03,,,,,,,,,0,0.00%,无样本,本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率
+皮垫更换台,1,TS-P04,,,,,,,,,0,0.00%,无样本,本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率

@@ -1,0 +1,373 @@
+{
+  "shift": "2026-11-29 早班（开单班）",
+  "cutoff": "2026-12-02 09:00",
+  "constraints": {
+    "max_inspect_per_shift": 6,
+    "max_same_instrument_per_list": 1,
+    "instruments_in_frame": [
+      "TS-1129-A",
+      "TS-1129-B"
+    ],
+    "max_feasible_list_size": 2,
+    "actual_list_size": 2,
+    "binding_constraint": "同乐器≤1孔（本批仅2支乐器，6孔上限不构成约束）",
+    "sampling_seed": 20261129,
+    "uncertainty_tilt_K": 3.0,
+    "every_hole_pi_positive": true,
+    "list_frozen_after_issue": true,
+    "no_replacement_on_retry": true,
+    "late_records_attributed_to_opening_shift": true
+  },
+  "model_metrics": [
+    {
+      "label": "独立乐器留出平衡准确率",
+      "value": 0.91667
+    },
+    {
+      "label": "正常密封留出召回率",
+      "value": 1.0
+    },
+    {
+      "label": "皮垫座偏心留出召回率",
+      "value": 0.66667
+    },
+    {
+      "label": "音孔座不平留出召回率",
+      "value": 1.0
+    },
+    {
+      "label": "皮垫材料失效留出召回率",
+      "value": 1.0
+    },
+    {
+      "label": "先复核的音孔数",
+      "value": 2
+    }
+  ],
+  "dataset": {
+    "name": "桐哨_木管音孔台架复核_2026-11-29.csv",
+    "rows": 91,
+    "file_sha256": "d5c75f133abdba86fa8dad296d393a2a79969a55c1de5884e001a5a4a32afd8e",
+    "canonical_rows_checksum_sha256": "eefe603b1cfe9e632790bbde8c72ec26a2840a6f3b4b684847f2f1bcfea5ceb6",
+    "csv_roundtrip_analyze_identical": true
+  },
+  "frame_signed_holes": 7,
+  "list": [
+    {
+      "sample_id": "TS-P01",
+      "instrument": "TS-1129-A",
+      "station": "复测台",
+      "signed_cause": "正常密封",
+      "pi": 0.25,
+      "draw_random": 0.02340611
+    },
+    {
+      "sample_id": "TS-P06",
+      "instrument": "TS-1129-B",
+      "station": "总检双工位",
+      "signed_cause": "音孔座不平",
+      "pi": 0.444444,
+      "draw_random": 0.67195157
+    }
+  ],
+  "returns": [
+    {
+      "sample_id": "TS-P01",
+      "station": "复测台",
+      "signed_cause_at_signing": "正常密封",
+      "inclusion_pi": 0.25,
+      "return_status": "received_late",
+      "teardown_cause": "正常密封",
+      "is_late": "true",
+      "error_indicator": 0,
+      "verdict": "一致（判对）"
+    },
+    {
+      "sample_id": "TS-P06",
+      "station": "总检双工位",
+      "signed_cause_at_signing": "音孔座不平",
+      "inclusion_pi": 0.444444,
+      "return_status": "missing",
+      "teardown_cause": "",
+      "is_late": "",
+      "error_indicator": "",
+      "verdict": "缺回单（未知）"
+    }
+  ],
+  "audit_estimate": {
+    "verified_returns": 1,
+    "verified_errors": 0,
+    "missing_returns": 1,
+    "ipw_weighted_rate_best": 0.0,
+    "ipw_weighted_rate_worst": 0.36,
+    "ipw_weighted_rate_best_pct": "0.00%",
+    "ipw_weighted_rate_worst_pct": "36.00%",
+    "respondent_only_ipw_rate_pct": "0.00%",
+    "ht_error_count_best": 0.0,
+    "ht_error_count_worst": 2.25,
+    "ht_frame_rate_best_pct": "0.00%",
+    "ht_frame_rate_worst_pct": "32.14%",
+    "weight_denominator_fixed_list": 6.25
+  },
+  "census_truth_crosscheck": {
+    "source": "input_ground_truth.csv（按 demo.py 固定种子生成语义重建）",
+    "total_signing_errors": 1,
+    "total_frame": 7,
+    "census_error_rate_pct": "14.29%",
+    "error_holes": [
+      "TS-P06"
+    ],
+    "per_hole": [
+      {
+        "sample_id": "TS-P01",
+        "instrument": "TS-1129-A",
+        "signed_cause": "正常密封",
+        "scenario_true_cause": "正常密封",
+        "signing_error": "false",
+        "basis": "demo.py 中 P01 为 zip(HOLES, BENCH_STATES) 第1孔，取 BENCH_STATES[0]（对应 CAUSES[0] 正常密封）"
+      },
+      {
+        "sample_id": "TS-P02",
+        "instrument": "TS-1129-A",
+        "signed_cause": "皮垫座偏心",
+        "scenario_true_cause": "皮垫座偏心",
+        "signing_error": "false",
+        "basis": "P02 取 BENCH_STATES[1]（偏心状态均值），profile.json 断言 decision=重做皮垫居中、opposite_gap>=30"
+      },
+      {
+        "sample_id": "TS-P03",
+        "instrument": "TS-1129-A",
+        "signed_cause": "音孔座不平",
+        "scenario_true_cause": "音孔座不平",
+        "signing_error": "false",
+        "basis": "P03 取 BENCH_STATES[2]（平面状态均值，rim=76），profile 断言复查音孔座平面"
+      },
+      {
+        "sample_id": "TS-P04",
+        "instrument": "TS-1129-A",
+        "signed_cause": "皮垫材料失效",
+        "scenario_true_cause": "皮垫材料失效",
+        "signing_error": "false",
+        "basis": "P04 取 BENCH_STATES[3]（材料状态均值，rebound=43），profile 断言检查皮垫回弹"
+      },
+      {
+        "sample_id": "TS-P05",
+        "instrument": "TS-1129-B",
+        "signed_cause": "皮垫座偏心",
+        "scenario_true_cause": "皮垫座偏心",
+        "signing_error": "false",
+        "basis": "demo.py 第51行 P05 显式使用 BENCH_STATES[1]，仅把 leak_repeat 覆盖为27（复测差9→重做气密台；分因仍为偏心）"
+      },
+      {
+        "sample_id": "TS-P06",
+        "instrument": "TS-1129-B",
+        "signed_cause": "音孔座不平",
+        "scenario_true_cause": "皮垫座偏心",
+        "signing_error": "true",
+        "basis": "demo.py 第52行手工歧义孔（rebound=80）；同型留出孔 TS-H18-4/TS-H21-1 在 demo.py 第40-42行注释明确 teardown confirmed an off-centre seat while the rim was worn too，且 confirmed_cause=皮垫座偏心；README 第87行称 P06 拆检经验表与台架不符"
+      },
+      {
+        "sample_id": "TS-P07",
+        "instrument": "TS-1129-B",
+        "signed_cause": "皮垫座偏心",
+        "scenario_true_cause": "皮垫座偏心",
+        "signing_error": "false",
+        "basis": "demo.py 第53行 P07 为手工强化偏心签名（对径差31.5、加载减漏14、rim=17、rebound=84）"
+      }
+    ]
+  },
+  "station_rates": [
+    {
+      "station": "气密台",
+      "frame_signed_holes": 1,
+      "frame_sample_ids": "TS-P05",
+      "listed_sample_ids": "",
+      "returned_ids": "",
+      "missing_return_ids": "",
+      "ipw_rate_point": "",
+      "ipw_rate_best": "",
+      "ipw_rate_worst": "",
+      "ht_error_count_best": "",
+      "ht_error_count_worst": "",
+      "census_truth_errors": 0,
+      "census_truth_rate": "0.00%",
+      "audit_status": "无样本",
+      "note": "本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率"
+    },
+    {
+      "station": "总检双工位",
+      "frame_signed_holes": 1,
+      "frame_sample_ids": "TS-P06",
+      "listed_sample_ids": "TS-P06",
+      "returned_ids": "",
+      "missing_return_ids": "TS-P06",
+      "ipw_rate_point": "",
+      "ipw_rate_best": "0.00%",
+      "ipw_rate_worst": "100.00%",
+      "ht_error_count_best": 0,
+      "ht_error_count_worst": 2.25,
+      "census_truth_errors": 1,
+      "census_truth_rate": "100.00%",
+      "audit_status": "已抽中·回单缺失",
+      "note": "抽中 TS-P06 但回单缺失；界 0%–100%"
+    },
+    {
+      "station": "复测台",
+      "frame_signed_holes": 1,
+      "frame_sample_ids": "TS-P01",
+      "listed_sample_ids": "TS-P01",
+      "returned_ids": "TS-P01",
+      "missing_return_ids": "",
+      "ipw_rate_point": "0.00%",
+      "ipw_rate_best": "0.00%",
+      "ipw_rate_worst": "0.00%",
+      "ht_error_count_best": 0.0,
+      "ht_error_count_worst": 0.0,
+      "census_truth_errors": 0,
+      "census_truth_rate": "0.00%",
+      "audit_status": "已核对",
+      "note": "全部抽中孔回单齐备，IPW 加权误判率（权重 1/π）"
+    },
+    {
+      "station": "皮垫座校准台",
+      "frame_signed_holes": 2,
+      "frame_sample_ids": "TS-P02|TS-P07",
+      "listed_sample_ids": "",
+      "returned_ids": "",
+      "missing_return_ids": "",
+      "ipw_rate_point": "",
+      "ipw_rate_best": "",
+      "ipw_rate_worst": "",
+      "ht_error_count_best": "",
+      "ht_error_count_worst": "",
+      "census_truth_errors": 0,
+      "census_truth_rate": "0.00%",
+      "audit_status": "无样本",
+      "note": "本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率"
+    },
+    {
+      "station": "音孔座量测台",
+      "frame_signed_holes": 1,
+      "frame_sample_ids": "TS-P03",
+      "listed_sample_ids": "",
+      "returned_ids": "",
+      "missing_return_ids": "",
+      "ipw_rate_point": "",
+      "ipw_rate_best": "",
+      "ipw_rate_worst": "",
+      "ht_error_count_best": "",
+      "ht_error_count_worst": "",
+      "census_truth_errors": 0,
+      "census_truth_rate": "0.00%",
+      "audit_status": "无样本",
+      "note": "本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率"
+    },
+    {
+      "station": "皮垫更换台",
+      "frame_signed_holes": 1,
+      "frame_sample_ids": "TS-P04",
+      "listed_sample_ids": "",
+      "returned_ids": "",
+      "missing_return_ids": "",
+      "ipw_rate_point": "",
+      "ipw_rate_best": "",
+      "ipw_rate_worst": "",
+      "ht_error_count_best": "",
+      "ht_error_count_worst": "",
+      "census_truth_errors": 0,
+      "census_truth_rate": "0.00%",
+      "audit_status": "无样本",
+      "note": "本班冻结清单未抽中该工位任何已签孔；按规则不估计误判率"
+    }
+  ],
+  "events": [
+    {
+      "event_at": "2026-11-29 08:20",
+      "shift": "2026-11-29 早班",
+      "order_id": "SEED-CSV",
+      "sample_id": "",
+      "event_type": "data_export",
+      "detail": "导出 桐哨_木管音孔台架复核_2026-11-29.csv（21支历史乐器84孔+今日2支7孔，共91行）"
+    },
+    {
+      "event_at": "2026-11-29 08:32",
+      "shift": "2026-11-29 早班",
+      "order_id": "RUN-076",
+      "sample_id": "",
+      "event_type": "run_computed",
+      "detail": "以 minimum_posterior=0.76 提交分流计算；留出整支平衡准确率0.91667"
+    },
+    {
+      "event_at": "2026-11-29 09:12",
+      "shift": "2026-11-29 早班",
+      "order_id": "REVIEW-20261129",
+      "sample_id": "",
+      "event_type": "review_signed",
+      "detail": "复核员签发当班7孔分流结果（含TS-P02皮垫座校准台14分钟任务）"
+    },
+    {
+      "event_at": "2026-11-29 16:00",
+      "shift": "2026-11-29 早班",
+      "order_id": "AUDIT-LIST-20261129",
+      "sample_id": "TS-P01;TS-P06",
+      "event_type": "sampling_list_issued",
+      "detail": "抽检清单发出：种子20261129、分层PPS、权重1+3U；冻结2孔（每班上限6、同乐器≤1均满足）"
+    },
+    {
+      "event_at": "2026-11-29 16:05",
+      "shift": "2026-11-29 早班",
+      "order_id": "WO-AUDIT-20261129-P01",
+      "sample_id": "TS-P01",
+      "event_type": "order_dispatched",
+      "detail": "拆检核对单派至复测台"
+    },
+    {
+      "event_at": "2026-11-29 16:05",
+      "shift": "2026-11-29 早班",
+      "order_id": "WO-AUDIT-20261129-P06",
+      "sample_id": "TS-P06",
+      "event_type": "order_dispatched",
+      "detail": "拆检核对单派至总检双工位"
+    },
+    {
+      "event_at": "2026-11-30 10:20",
+      "shift": "2026-11-30 早班",
+      "order_id": "WO-AUDIT-20261129-P06",
+      "sample_id": "TS-P06",
+      "event_type": "retry_same_order",
+      "detail": "双工位排期冲突触发重试；沿用原单号与原孔，未重复派单、未换孔"
+    },
+    {
+      "event_at": "2026-11-30 16:40",
+      "shift": "2026-11-30 早班",
+      "order_id": "WO-AUDIT-20261129-P01",
+      "sample_id": "TS-P01",
+      "event_type": "teardown_done",
+      "detail": "TS-P01拆检完成：正常密封，与签发分因一致"
+    },
+    {
+      "event_at": "2026-12-01 16:00",
+      "shift": "2026-12-01 早班",
+      "order_id": "WO-AUDIT-20261129-P06",
+      "sample_id": "TS-P06",
+      "event_type": "return_due",
+      "detail": "回单期限到；TS-P06仍无回单（缺单）"
+    },
+    {
+      "event_at": "2026-12-02 10:15",
+      "shift": "2026-12-02 早班",
+      "order_id": "WO-AUDIT-20261129-P01",
+      "sample_id": "TS-P01",
+      "event_type": "late_return_received",
+      "detail": "TS-P01回单到达（晚到）；归属开单班2026-11-29早班"
+    },
+    {
+      "event_at": "2026-12-02 12:00",
+      "shift": "2026-12-02 早班",
+      "order_id": "AUDIT-CUTOFF",
+      "sample_id": "",
+      "event_type": "audit_cutoff",
+      "detail": "审计汇总截止：TS-P06回单仍缺；启动最好/最坏界，不补抽"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+﻿order_id,sample_id,instrument,station,shift_opened,signed_cause_at_signing,inclusion_pi,inverse_weight_1_over_pi,return_status,teardown_cause,received_at,is_late,attribution_shift,error_indicator,weighted_error_contribution,verdict
+WO-AUDIT-20261129-P01,TS-P01,TS-1129-A,复测台,2026-11-29 早班（开单班）,正常密封,0.25,4.0,received_late,正常密封,2026-12-02 10:15,true,2026-11-29 早班（开单班）,0,0.0,一致（判对）
+WO-AUDIT-20261129-P06,TS-P06,TS-1129-B,总检双工位,2026-11-29 早班（开单班）,音孔座不平,0.444444,2.25,missing,,,,2026-11-29 早班（开单班）,,,缺回单（未知）

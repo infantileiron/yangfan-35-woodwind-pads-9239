@@ -1,0 +1,40 @@
+=== 数据版本 ===
+桐哨_木管音孔台架复核_2026-11-29.csv rows= 91
+file_sha256= d5c75f133abdba86fa8dad296d393a2a79969a55c1de5884e001a5a4a32afd8e
+rows_checksum= eefe603b1cfe9e632790bbde8c72ec26a2840a6f3b4b684847f2f1bcfea5ceb6 roundtrip identical: True
+
+=== 冻结清单 ===
+TS-P01 复测台 正常密封 pi= 0.25 r= 0.02340611
+TS-P06 总检双工位 音孔座不平 pi= 0.444444 r= 0.67195157
+
+=== 回单核对 ===
+TS-P01 received_late 正常密封 e= 0 w= 4.0
+TS-P06 missing ? e=  w= 2.25
+
+=== 工位汇总 ===
+气密台        frame=1 listed=-        point=-       best=-        worst=-        census=0.00%   无样本
+总检双工位      frame=1 listed=TS-P06   point=-       best=0.00%    worst=100.00%  census=100.00% 已抽中·回单缺失
+复测台        frame=1 listed=TS-P01   point=0.00%   best=0.00%    worst=0.00%    census=0.00%   已核对
+皮垫座校准台     frame=2 listed=-        point=-       best=-        worst=-        census=0.00%   无样本
+音孔座量测台     frame=1 listed=-        point=-       best=-        worst=-        census=0.00%   无样本
+皮垫更换台      frame=1 listed=-        point=-       best=-        worst=-        census=0.00%   无样本
+
+=== 全班审计估计 ===
+{
+  "verified_returns": 1,
+  "verified_errors": 0,
+  "missing_returns": 1,
+  "ipw_weighted_rate_best": 0.0,
+  "ipw_weighted_rate_worst": 0.36,
+  "ipw_weighted_rate_best_pct": "0.00%",
+  "ipw_weighted_rate_worst_pct": "36.00%",
+  "respondent_only_ipw_rate_pct": "0.00%",
+  "ht_error_count_best": 0.0,
+  "ht_error_count_worst": 2.25,
+  "ht_frame_rate_best_pct": "0.00%",
+  "ht_frame_rate_worst_pct": "32.14%",
+  "weight_denominator_fixed_list": 6.25
+}
+census errors: 1 ['TS-P06']
+
+产物目录: /workspace/audit/output
